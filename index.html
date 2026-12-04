@@ -1,374 +1,65 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Transportadora Casagrande · Painel</title>
-<link rel="icon" href="marca/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<title>O aplicativo mudou de endereço</title>
+<meta http-equiv="refresh" content="2;url=https://casagrande-empresas.vercel.app">
+<meta name="robots" content="noindex">
 <style>
-:root{
-  --bg:#010D23; --surface:#061427; --surface-2:#0A1B31; --surface-3:#10253F;
-  --line:rgba(127,188,206,.14); --line-forte:rgba(127,188,206,.26);
-  --ink:#EAEAE8; --ink-2:#9FB4C6; --ink-3:#6A8299;
-  --brand:#7FBCCE; --brand-luz:#A8DCEC; --brand-fundo:rgba(127,188,206,.14);
-  --energia:#AFD66B; --atencao:#E9B44C; --critico:#E4695F;
-  --f:"Plus Jakarta Sans",-apple-system,sans-serif;
-  --fnum:"JetBrains Mono",ui-monospace,monospace;
-  --r:14px; --r-sm:10px;
-  --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:radial-gradient(1000px 500px at 50% -10%, rgba(127,188,206,.10), transparent 65%), var(--bg);
-  color:var(--ink); font-family:var(--f); font-size:15px; line-height:1.45;
-  -webkit-font-smoothing:antialiased; padding:var(--s5) var(--s4) var(--s6);
-}
-.wrap{max-width:1180px;margin:0 auto}
-.num{font-family:var(--fnum);font-variant-numeric:tabular-nums}
-
-/* cabeçalho */
-header{display:flex;align-items:center;gap:14px;margin-bottom:var(--s5);flex-wrap:wrap}
-header img{width:150px;height:auto}
-.tag-fonte{
-  font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--brand);background:var(--brand-fundo);
-  border:1px solid var(--line-forte);border-radius:99px;padding:3px 10px;
-}
-.periodo{font-size:12px;color:var(--ink-3);margin-left:auto;text-align:right}
-
-/* hero */
-.hero{
-  background:linear-gradient(160deg,var(--surface-2),var(--surface));
-  border:1px solid var(--line-forte); border-radius:var(--r);
-  padding:var(--s5); margin-bottom:var(--s4);
-  box-shadow:0 16px 48px -24px rgba(0,0,0,.8);
-}
-.hero .rot{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.hero .big{font-family:var(--fnum);font-size:38px;font-weight:700;letter-spacing:-.03em;margin:4px 0 14px}
-.hero .split{display:flex;gap:var(--s5);flex-wrap:wrap}
-.hero .split>div{min-width:110px}
-.hero .k{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.hero .x{font-family:var(--fnum);font-size:17px;font-weight:700;margin-top:2px}
-
-/* grade */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--s4)}
-.card{
-  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
-  padding:var(--s4); box-shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
-}
-.card.full{grid-column:1/-1}
-.card h2{font-size:13.5px;font-weight:750;letter-spacing:-.01em;margin-bottom:2px}
-.card .sub{font-size:11.5px;color:var(--ink-3);margin-bottom:var(--s3)}
-.grafico{width:100%;height:230px}
-.grafico.baixo{height:190px}
-
-/* tabela */
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{
-  text-align:left;font-size:10px;font-weight:800;letter-spacing:.06em;
-  text-transform:uppercase;color:var(--ink-3);
-  padding:0 8px 8px 0;border-bottom:1px solid var(--line);
-}
-td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}
-tr:last-child td{border-bottom:0}
-td.n{font-family:var(--fnum);text-align:right;font-weight:650}
-td.placa{font-family:var(--fnum);font-weight:750;letter-spacing:.02em}
-
-/* chips / aviso */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--s4)}
-.chip{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--surface-2);border:1px solid var(--line);
-  border-radius:99px;padding:5px 12px;font-size:12px;font-weight:650;color:var(--ink-2);
-}
-.chip b{font-family:var(--fnum);color:var(--ink)}
-.chip.alerta{background:rgba(233,180,76,.12);border-color:rgba(233,180,76,.35);color:var(--atencao)}
-.chip.alerta b{color:var(--atencao)}
-
-.rodape{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--line);
-  font-size:11.5px;color:var(--ink-3);line-height:1.6}
-.rodape b{color:var(--ink-2)}
-@media(max-width:600px){
-  .hero .big{font-size:28px}
-  .grafico{height:200px}
-}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#FFFFFF;color:#010D23;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:24px;text-align:center;
+  }
+  .caixa{max-width:560px;width:100%}
+  h1{
+    font-size:clamp(22px,5.5vw,34px);font-weight:800;letter-spacing:-.02em;
+    line-height:1.25;margin-bottom:14px;
+  }
+  p{font-size:clamp(14px,3.6vw,17px);color:#3F5568;line-height:1.55;margin-bottom:28px}
+  a.botao{
+    display:block;width:100%;max-width:380px;margin:0 auto;
+    background:#010D23;color:#FFFFFF;text-decoration:none;
+    font-size:clamp(16px,4.2vw,19px);font-weight:700;
+    padding:20px 24px;border-radius:14px;
+    transition:transform .12s ease,opacity .12s ease;
+  }
+  a.botao:active{transform:scale(.98);opacity:.9}
+  .nota{margin-top:22px;font-size:13px;color:#8899A8;line-height:1.5}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header>
-    <img src="marca/logo-principal.png" alt="Casagrande Transportes Refrigerados">
-    <span class="tag-fonte">Painel de dados</span>
-    <div class="periodo" id="periodo"></div>
-  </header>
-
-  <div class="hero">
-    <div class="rot">Receita confirmada</div>
-    <div class="big" id="receita">—</div>
-    <div class="split">
-      <div><div class="k">Custo total</div><div class="x" id="custo">—</div></div>
-      <div><div class="k">Resultado</div><div class="x" id="resultado">—</div></div>
-      <div><div class="k">Margem</div><div class="x" id="margem">—</div></div>
-      <div><div class="k">Caminhões</div><div class="x" id="frota-n">—</div></div>
-    </div>
+  <div class="caixa">
+    <h1>O aplicativo mudou de endereço.<br>Abrindo o app novo…</h1>
+    <p>Se não abrir sozinho em alguns segundos, toque no botão abaixo.</p>
+    <a class="botao" href="https://casagrande-empresas.vercel.app" id="ir">Abrir o app novo</a>
+    <p class="nota">Guarde o endereço novo no lugar do antigo.</p>
   </div>
 
-  <div class="chips" id="chips"></div>
-
-  <div class="grid">
-    <div class="card full">
-      <h2>Receita e custo por mês</h2>
-      <div class="sub">Clique numa barra para ver o detalhe do mês</div>
-      <div class="grafico" id="g-mes"></div>
-    </div>
-
-    <div class="card">
-      <h2>Custo por caminhão</h2>
-      <div class="sub">R$/km e composição</div>
-      <div class="grafico baixo" id="g-frota"></div>
-    </div>
-
-    <div class="card">
-      <h2>Preço do litro</h2>
-      <div class="sub">Diesel — média por mês</div>
-      <div class="grafico baixo" id="g-comb"></div>
-    </div>
-
-    <div class="card">
-      <h2>Despesas por categoria</h2>
-      <div class="sub">Onde o dinheiro sai</div>
-      <div class="grafico baixo" id="g-desp"></div>
-    </div>
-
-    <div class="card">
-      <h2>Destinos que mais pagam</h2>
-      <div class="sub">Receita por município</div>
-      <div class="grafico baixo" id="g-dest"></div>
-    </div>
-
-    <div class="card full">
-      <h2>Frota</h2>
-      <div class="sub">Números do período</div>
-      <table>
-        <thead><tr>
-          <th>Caminhão</th><th style="text-align:right">KM</th>
-          <th style="text-align:right">Combustível</th><th style="text-align:right">Despesas</th>
-          <th style="text-align:right">Total</th><th style="text-align:right">R$/km</th>
-        </tr></thead>
-        <tbody id="tb-frota"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="rodape">
-    <b>Fonte:</b> app TRANSPORTADORA CASAGRANDE (Supabase), dados agregados.
-    Gerado automaticamente. Os números refletem o que está lançado no sistema —
-    despesa reprovada não entra no custo; receita só entra quando confirmada.
-    <br><b>Não é TMS:</b> a transportadora tem um embarcador fixo e 2 cavalos mecânicos.
-  </div>
-</div>
-
-<script src="echarts.min.js"></script>
-<script src="analytics-engine.js"></script>
 <script>
-const D = {"gerado_em": "2026-11-23T18:38:19.972343+00:00", "periodo_receita": {"de": "2026-08-03", "ate": "2026-10-23"}, "periodo_combustivel": {"de": "2026-08-03", "ate": "2026-11-18"}, "periodo_jornadas": {"de": "2026-11-10", "ate": "2026-11-23"}, "frota": [{"placa": "UQA6I75", "modelo": "Iveco Tector 11-190", "km_rodado": 2283, "combustivel": 27447.51, "manutencao": 0, "despesas": 11900.81, "total": 39348.32, "rkm": 17.235}, {"placa": "UQU4A94", "modelo": "Mercedes-Benz Accelo 1117 CE", "km_rodado": 1984, "combustivel": 22393.81, "manutencao": 0, "despesas": 11694.34, "total": 34088.15, "rkm": 17.182}], "receita": {"confirmada": 191524.06, "lancamentos": 213}, "receita_por_mes": [{"mes": "2026-08", "valor": 67823.2, "qtd": 73}, {"mes": "2026-09", "valor": 75983.13, "qtd": 82}, {"mes": "2026-10", "valor": 47717.73, "qtd": 58}], "combustivel_por_mes": [{"mes": "2026-08", "valor": 15747.18, "litros": 2325.1, "preco": 6.77}, {"mes": "2026-09", "valor": 17176.84, "litros": 2615.3, "preco": 6.57}, {"mes": "2026-10", "valor": 13262.49, "litros": 1915, "preco": 6.93}, {"mes": "2026-11", "valor": 3654.81, "litros": 527.3, "preco": 6.93}], "despesas_por_mes": [{"mes": "2026-08", "valor": 5153.17, "qtd": 37}, {"mes": "2026-09", "valor": 14097.29, "qtd": 22}, {"mes": "2026-10", "valor": 1174.69, "qtd": 3}, {"mes": "2026-11", "valor": 3170, "qtd": 13}], "despesas_por_categoria": [{"categoria": "PERNOITE", "valor": 15309.5, "qtd": 25}, {"categoria": "DESCARGA", "valor": 5430.31, "qtd": 37}, {"categoria": "DIESEL", "valor": 2855.34, "qtd": 13}], "top_destinos": [{"municipio": "GUARULHOS", "valor": 17206.74, "qtd": 12}, {"municipio": "SÃO PAULO", "valor": 15578.93, "qtd": 14}, {"municipio": "CAMPINAS", "valor": 14105.94, "qtd": 14}, {"municipio": "PRAIA GRANDE", "valor": 12528.8, "qtd": 10}, {"municipio": "HORTOLANDIA", "valor": 10672.03, "qtd": 18}, {"municipio": "ARUJA", "valor": 10187, "qtd": 11}, {"municipio": "RIBEIRÃO PRETO", "valor": 7772, "qtd": 7}, {"municipio": "SUMARE", "valor": 6358.04, "qtd": 15}, {"municipio": "SAO PAULO", "valor": 4889.1, "qtd": 7}, {"municipio": "JUNDIAI", "valor": 4468.87, "qtd": 7}], "pendentes": {"qtd": 8, "valor": 2320}, "jornadas_abertas": 2};
+(function () {
+  var NOVO = 'https://casagrande-empresas.vercel.app';
 
-const brl = v => 'R$ ' + (Number(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const brlC = v => { const n=Number(v)||0; return n>=1000 ? 'R$ '+(n/1000).toFixed(0)+'k' : 'R$ '+n.toFixed(0); };
-const num = v => (Number(v)||0).toLocaleString('pt-BR');
-const MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-const rotMes = m => { const [a,b]=String(m).split('-'); return MES[+b-1]+'/'+a.slice(2); };
+  /* Sai imediatamente, sem esperar o meta refresh.
+     replace() troca a entrada no histórico, então o "voltar" não devolve
+     a pessoa para esta página. */
+  try { window.location.replace(NOVO); } catch (e) {}
 
-/* ---------- topo ---------- */
-const receita = Number(D.receita.confirmada)||0;
-const custo = (D.frota||[]).reduce((s,f)=>s+Number(f.total||0),0);
-const resultado = receita - custo;
-const margem = receita>0 ? resultado/receita*100 : null;
-
-document.getElementById('receita').textContent = brl(receita);
-document.getElementById('custo').textContent = brl(custo);
-const elR = document.getElementById('resultado');
-elR.textContent = brl(resultado);
-elR.style.color = resultado >= 0 ? 'var(--energia)' : 'var(--critico)';
-document.getElementById('margem').textContent = margem!=null ? margem.toFixed(1).replace('.',',')+'%' : '—';
-document.getElementById('frota-n').textContent = (D.frota||[]).length;
-
-const p = D.periodo_receita || {};
-document.getElementById('periodo').innerHTML =
-  `Receita: ${p.de||'—'} a ${p.ate||'—'}<br>` +
-  `Combustível: ${(D.periodo_combustivel||{}).de||'—'} a ${(D.periodo_combustivel||{}).ate||'—'}`;
-
-/* ---------- chips ---------- */
-const chips = [];
-const pend = D.pendentes||{};
-if (pend.qtd) chips.push(['alerta', `${pend.qtd} despesas a aprovar`, brl(pend.valor)]);
-if (D.jornadas_abertas) chips.push(['alerta', `${D.jornadas_abertas} jornadas abertas`, '']);
-chips.push(['', 'Lançamentos de receita', num(D.receita.lancamentos)]);
-chips.push(['', 'Meses com dados', (D.receita_por_mes||[]).length]);
-document.getElementById('chips').innerHTML = chips.map(([c,r,v])=>
-  `<span class="chip ${c}">${r}${v?': <b>'+v+'</b>':''}</span>`).join('');
-
-/* ---------- gráficos ---------- */
-const escuro = true;
-const base = () => Analytics ? Analytics.montarGrafico : null;
-
-function opcoesBase(extra) {
-  return Object.assign({
-    backgroundColor:'transparent',
-    textStyle:{fontFamily:'Plus Jakarta Sans, sans-serif', color:'#9FB4C6', fontSize:11},
-    grid:{left:8,right:14,top:22,bottom:6,containLabel:true},
-    tooltip:{
-      backgroundColor:'#0A1B31', borderColor:'rgba(127,188,206,.26)', borderWidth:1,
-      padding:[9,11], textStyle:{fontSize:12,color:'#EAEAE8'},
-      extraCssText:'border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.5)'
-    },
-    xAxis:{type:'category', axisLine:{lineStyle:{color:'rgba(127,188,206,.22)'}},
-           axisTick:{show:false}, axisLabel:{fontSize:10.5,color:'#7F97AC'}},
-    yAxis:{type:'value', splitLine:{lineStyle:{color:'rgba(127,188,206,.10)'}},
-           axisLabel:{fontSize:10,color:'#7F97AC', formatter:v=>v>=1000?(v/1000).toFixed(0)+'k':v}}
-  }, extra||{});
-}
-
-function monta(id, op) {
-  const el = document.getElementById(id);
-  if (!el || typeof echarts==='undefined') return null;
-  let g = echarts.getInstanceByDom(el);
-  if (!g) g = echarts.init(el, null, {renderer:'canvas'});
-  g.setOption(op, true);
-  window.addEventListener('resize', ()=>g.resize());
-  return g;
-}
-
-// 1) RECEITA x CUSTO por mês
-(function(){
-  const rec = D.receita_por_mes || [];
-  const comb = {}; (D.combustivel_por_mes||[]).forEach(c=>comb[c.mes]=Number(c.valor));
-  const desp = {}; (D.despesas_por_mes||[]).forEach(c=>desp[c.mes]=Number(c.valor));
-  const meses = [...new Set([...rec.map(r=>r.mes), ...Object.keys(comb), ...Object.keys(desp)])].sort();
-
-  monta('g-mes', opcoesBase({
-    tooltip:Object.assign(opcoesBase().tooltip,{trigger:'axis',axisPointer:{type:'shadow'},
-      formatter:ps=>{
-        const m = ps[0].axisValue;
-        const r = Number((rec.find(x=>x.mes===m)||{}).valor||0);
-        const c = (comb[m]||0)+(desp[m]||0);
-        const res = r-c;
-        return `<div style="font-weight:750;margin-bottom:4px">${rotMes(m)}</div>` +
-          ps.map(p=>`<div style="display:flex;justify-content:space-between;gap:16px">
-            <span>${p.marker}${p.seriesName}</span><b>${brl(p.value)}</b></div>`).join('') +
-          `<div style="border-top:1px solid rgba(127,188,206,.2);margin-top:5px;padding-top:5px;
-             display:flex;justify-content:space-between;gap:16px">
-            <b>Resultado</b><b style="color:${res>=0?'#AFD66B':'#E4695F'}">${brl(res)}</b></div>`;
-      }}),
-    legend:{bottom:0,itemWidth:9,itemHeight:9,textStyle:{fontSize:10.5,color:'#7F97AC'}},
-    xAxis:Object.assign(opcoesBase().xAxis,{data:meses.map(rotMes)}),
-    yAxis:Object.assign(opcoesBase().yAxis,{axisLabel:{fontSize:10,color:'#7F97AC',formatter:brlC}}),
-    series:[
-      {name:'Receita', type:'bar', barMaxWidth:44, itemStyle:{borderRadius:[5,5,0,0],color:'#AFD66B'},
-       data:meses.map(m=>Number((rec.find(x=>x.mes===m)||{}).valor||0))},
-      {name:'Custo', type:'bar', barMaxWidth:44, itemStyle:{borderRadius:[5,5,0,0],color:'#7FBCCE'},
-       data:meses.map(m=>(comb[m]||0)+(desp[m]||0))}
-    ]
-  }));
+  /* Desregistra TODOS os service workers antigos e apaga os caches. */
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      regs.forEach(function (r) { try { r.unregister(); } catch (e) {} });
+    }).catch(function () {});
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (chaves) {
+        chaves.forEach(function (k) { try { caches.delete(k); } catch (e) {} });
+      }).catch(function () {});
+    }
+  }
 })();
-
-// 2) CUSTO POR CAMINHÃO (barras horizontais de R$/km)
-(function(){
-  const f = (D.frota||[]).slice().sort((a,b)=>Number(b.rkm)-Number(a.rkm)).reverse();
-  if (!f.length) return;
-  const g = monta('g-frota', opcoesBase({
-    grid:{left:8,right:60,top:8,bottom:6,containLabel:true},
-    tooltip:Object.assign(opcoesBase().tooltip,{trigger:'item',
-      formatter:p=>{
-        const x = f[p.dataIndex];
-        return `<div style="font-weight:750;margin-bottom:3px">${x.placa}</div>
-          <div style="font-size:15px;font-weight:750">${brl(x.rkm)}/km</div>
-          <div style="opacity:.75">${num(x.km_rodado)} km · total ${brl(x.total)}</div>
-          <div style="opacity:.75">combustível ${brl(x.combustivel)} · despesas ${brl(x.despesas)}</div>`;
-      }}),
-    xAxis:Object.assign(opcoesBase().yAxis,{splitLine:{show:false},axisLabel:{fontSize:10,color:'#7F97AC',formatter:v=>'R$'+v.toFixed(0)}}),
-    yAxis:Object.assign(opcoesBase().xAxis,{type:'category',data:f.map(x=>x.placa),
-      axisLabel:{fontSize:11.5,color:'#9FB4C6',fontWeight:600}}),
-    series:[{type:'bar',data:f.map(x=>Number(x.rkm)),barMaxWidth:30,
-      itemStyle:{borderRadius:[0,5,5,0],color:'#7FBCCE'},
-      label:{show:true,position:'right',fontSize:11,color:'#9FB4C6',
-             formatter:p=>'R$ '+Number(p.value).toFixed(2).replace('.',',')}}]
-  }));
-})();
-
-// 3) PREÇO DO LITRO
-(function(){
-  const c = D.combustivel_por_mes || [];
-  if (!c.length) return;
-  monta('g-comb', opcoesBase({
-    tooltip:Object.assign(opcoesBase().tooltip,{trigger:'axis',
-      formatter:ps=>{const x=c[ps[0].dataIndex];
-        return `<div style="font-weight:750;margin-bottom:3px">${rotMes(x.mes)}</div>
-          <div style="font-size:15px;font-weight:750">R$ ${Number(x.preco).toFixed(2).replace('.',',')}/L</div>
-          <div style="opacity:.75">${num(x.litros)} litros · ${brl(x.valor)}</div>`;}}),
-    xAxis:Object.assign(opcoesBase().xAxis,{data:c.map(x=>rotMes(x.mes))}),
-    yAxis:Object.assign(opcoesBase().yAxis,{min:'dataMin',axisLabel:{fontSize:10,color:'#7F97AC',formatter:v=>'R$'+v.toFixed(2)}}),
-    series:[{type:'line',smooth:true,data:c.map(x=>Number(x.preco)),
-      lineStyle:{width:2.5,color:'#AFD66B'}, itemStyle:{color:'#AFD66B'},
-      areaStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[
-        {offset:0,color:'rgba(175,214,107,.28)'},{offset:1,color:'rgba(175,214,107,0)'}])},
-      symbolSize:6}]
-  }));
-})();
-
-// 4) DESPESAS POR CATEGORIA (donut)
-(function(){
-  const d = D.despesas_por_categoria || [];
-  if (!d.length) return;
-  monta('g-desp', opcoesBase({
-    grid:{left:0,right:0,top:0,bottom:0},
-    tooltip:Object.assign(opcoesBase().tooltip,{trigger:'item',
-      formatter:p=>`<div style="font-weight:750">${p.name}</div>
-        <div style="font-size:15px;font-weight:750">${brl(p.value)}</div>
-        <div style="opacity:.75">${p.percent}% do total</div>`}),
-    legend:{bottom:0,itemWidth:9,itemHeight:9,textStyle:{fontSize:10.5,color:'#7F97AC'}},
-    xAxis:null, yAxis:null,
-    series:[{type:'pie',radius:['46%','72%'],center:['50%','44%'],
-      itemStyle:{borderColor:'#061427',borderWidth:2},
-      label:{show:false},
-      data:d.map(x=>({name:x.categoria,value:Number(x.valor)}))}]
-  }));
-})();
-
-// 5) TOP DESTINOS
-(function(){
-  const d = (D.top_destinos||[]).slice(0,8).reverse();
-  if (!d.length) return;
-  monta('g-dest', opcoesBase({
-    grid:{left:8,right:60,top:8,bottom:6,containLabel:true},
-    tooltip:Object.assign(opcoesBase().tooltip,{trigger:'item',
-      formatter:p=>{const x=d[p.dataIndex];
-        return `<div style="font-weight:750">${x.municipio}</div>
-          <div style="font-size:15px;font-weight:750">${brl(x.valor)}</div>
-          <div style="opacity:.75">${x.qtd} viagens · média ${brl(x.valor/x.qtd)}</div>`;}}),
-    xAxis:Object.assign(opcoesBase().yAxis,{splitLine:{show:false},axisLabel:{fontSize:10,color:'#7F97AC',formatter:brlC}}),
-    yAxis:Object.assign(opcoesBase().xAxis,{type:'category',data:d.map(x=>x.municipio),
-      axisLabel:{fontSize:10.5,color:'#9FB4C6',width:110,overflow:'truncate'}}),
-    series:[{type:'bar',data:d.map(x=>Number(x.valor)),barMaxWidth:24,
-      itemStyle:{borderRadius:[0,5,5,0],color:'#6FA3C7'},
-      label:{show:true,position:'right',fontSize:10.5,color:'#7F97AC',formatter:p=>brlC(p.value)}}]
-  }));
-})();
-
-// 6) TABELA DA FROTA
-document.getElementById('tb-frota').innerHTML = (D.frota||[]).map(f=>`
-  <tr>
-    <td class="placa">${f.placa}<div style="font-family:var(--f);font-size:11px;color:var(--ink-3);font-weight:500">${f.modelo||''}</div></td>
-    <td class="n">${num(f.km_rodado)}</td>
-    <td class="n">${brl(f.combustivel)}</td>
-    <td class="n">${brl(f.despesas)}</td>
-    <td class="n">${brl(f.total)}</td>
-    <td class="n">${f.rkm?Number(f.rkm).toFixed(2).replace('.',','):'—'}</td>
-  </tr>`).join('');
 </script>
 </body>
 </html>
